@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile preview · Six Degrees of Kaggle</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: #070a0f;
+        color: #cdd6e2;
+        font: 14px system-ui;
+        display: grid;
+        place-content: center;
+        gap: 14px;
+      }
+      div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      a {
+        color: #5ce4c5;
+        text-decoration: none;
+      }
+      iframe {
+        width: min(390px, 100vw);
+        height: min(844px, 100dvh - 74px);
+        border: 1px solid #27313e;
+        border-radius: 22px;
+        background: #090d13;
+      }
+    </style>
+  </head>
+  <body>
+    <div>Mobile preview <a href="./">Open full site ↗</a></div>
+    <iframe
+      title="Six Degrees of Kaggle"
+      allow="web-share"
+      allowfullscreen
+    ></iframe>
+    <script>
+      const frame = document.querySelector("iframe");
+      const link = document.querySelector("a");
+      if (matchMedia("(max-width: 700px)").matches)
+        location.replace("./" + location.hash);
+      else {
+        frame.src = "./" + location.hash;
+        frame.onload = () => {
+          const sync = () =>
+            (link.href = "./" + frame.contentWindow.location.hash);
+          frame.contentWindow.addEventListener("hashchange", sync);
+          sync();
+        };
+      }
+    </script>
+  </body>
+</html>
